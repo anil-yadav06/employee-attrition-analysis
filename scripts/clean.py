@@ -1,7 +1,14 @@
 import pandas as pd
 import os
 import mysql.connector
-# ------------- ------------------
+
+# Read credentials from the environment rather than storing them in the script.
+mysql_user = os.environ.get("MYSQL_USER")
+mysql_password = os.environ.get("MYSQL_PASSWORD")
+if not mysql_user or not mysql_password:
+    raise SystemExit("Set MYSQL_USER and MYSQL_PASSWORD before running this script.")
+
+# -------------------------------
 # Load Data
 # -------------------------------
 df = pd.read_csv('data/Employee.csv')
@@ -76,10 +83,10 @@ print(f"\nData Quality Score: {score:.2f}%")
 
 
 conn = mysql.connector.connect(
-    host="localhost",
-    user="root",
-    password="rtx2050",
-    database="employee_project"
+    host=os.environ.get("MYSQL_HOST", "localhost"),
+    user=mysql_user,
+    password=mysql_password,
+    database=os.environ.get("MYSQL_DATABASE", "employee_project")
 )
 
 cursor = conn.cursor()
